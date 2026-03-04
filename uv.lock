@@ -20,7 +20,7 @@ wheels = [
 [[package]]
 name = "py-res-w1-some1rxndom"
 version = "0.1.0"
-source = { virtual = "packages/py_res_w1.some1rxndom" }
+source = { virtual = "packages/py_res_w1_some1rxndom" }
 dependencies = [
     { name = "argparse" },
 ]
