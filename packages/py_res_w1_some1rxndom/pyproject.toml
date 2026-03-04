@@ -1,0 +1,18 @@
+[project]
+name = "py-res-w1-some1rxndom"
+version = "0.1.0"
+description = "CLI tool"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "argparse>=1.4.0",
+]
+license = "GPL-3.0-only"
+license-files = ["LICEN[CS]E*"]
+
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project.scripts]
+py_res_w1 = "main:main"
