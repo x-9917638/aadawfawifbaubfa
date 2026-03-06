@@ -63,9 +63,10 @@ def read_tasks() -> dict[int, Task]:
         return {}
     with open(TASKS_FILE, "r") as f:
         data = json.load(f)
+        out = {}
         for i in data.keys():
-            data[i] = Task.try_from(data[i]).unwrap()
-        return data
+            out[int(i)] = Task.try_from(data[i]).unwrap()
+        return out
 
 
 def write_tasks(tasks: dict[int, Task]):
@@ -122,7 +123,7 @@ def parse_args() -> argparse.Namespace:
 
 
 def check_id(id: int):
-    if id < 1:
+    if id < 0:
         print(
             f"[ERROR] ID was {id}, but ID must be a positive integer.", file=sys.stderr
         )
@@ -147,8 +148,9 @@ def handle_args(args: argparse.Namespace):
         check_id(task_id)
 
         tasks = read_tasks()
-        if tasks.pop(task_id) is None:
+        if tasks.pop(task_id, None) is None:
             print(f"[WARN] No task with ID {task_id}!")
+        write_tasks(tasks)
 
     # Is always bool
     elif args.list:
@@ -164,7 +166,7 @@ def handle_args(args: argparse.Namespace):
             sys.exit(1)
         tasks = read_tasks()
         next_id = 0
-        while str(next_id) in tasks.keys():
+        while next_id in tasks.keys():
             next_id += 1
         tasks[next_id] = Task(args.task, False, args.due_date)
         write_tasks(tasks)
