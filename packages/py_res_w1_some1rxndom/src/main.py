@@ -38,7 +38,7 @@ class Task:
         try:
             content = o["content"]
             complete = o["complete"]
-            due_date = datetime.fromisoformat(o["due_date"])
+            due_date = datetime.fromisoformat(o["due_date"]) if o["due_date"] else None
             return Result(None, Task(content, complete, due_date))
         except KeyError:
             return Result(f"Expected key {key} but did not find in {o}", None)
