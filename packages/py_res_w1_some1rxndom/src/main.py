@@ -38,12 +38,12 @@ class Task:
         try:
             content = o["content"]
             complete = o["complete"]
-            due_date = o["due_date"]
+            due_date = datetime.fromisoformat(o["due_date"])
             return Result(None, Task(complete, content, due_date))
         except KeyError:
             return Result(f"Expected key {key} but did not find in {o}", None)
-        except Exception:
-            return Result("Unknown error", None)
+        except Exception as e:
+            return Result(f"Error: {e=}", None)
 
 
 class TaskEncoder(json.JSONEncoder):
@@ -91,7 +91,7 @@ def parse_args() -> argparse.Namespace:
         help="Task to add",
     )
     parser.add_argument(
-        "--due-date", type=parse_date, help="Optional date in 'YYYY-MM-DD' format"
+        "--due-date", type=parse_date, help="Optional date in 'YYYY-MM-DD H:M' format"
     )
     parser.add_argument(
         "-c",
@@ -164,7 +164,7 @@ def handle_args(args: argparse.Namespace):
             sys.exit(1)
         tasks = read_tasks()
         next_id = 0
-        while next_id in tasks.keys():
+        while str(next_id) in tasks.keys():
             next_id += 1
         tasks[next_id] = Task(args.task, False, args.due_date)
         write_tasks(tasks)
