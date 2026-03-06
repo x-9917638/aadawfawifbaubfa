@@ -39,7 +39,7 @@ class Task:
             content = o["content"]
             complete = o["complete"]
             due_date = datetime.fromisoformat(o["due_date"])
-            return Result(None, Task(complete, content, due_date))
+            return Result(None, Task(content, complete, due_date))
         except KeyError:
             return Result(f"Expected key {key} but did not find in {o}", None)
         except Exception as e:
@@ -156,8 +156,9 @@ def handle_args(args: argparse.Namespace):
     elif args.list:
         tasks = read_tasks()
         for task in tasks.values():
+            print("==== TASK ====")
             print(
-                f"Complete: {task.complete}, \nContent: {task.content}, \nDue: {task.due}"
+                f"Complete: {task.complete}, \nContent: {task.content}, \nDue: {task.due}\n"
             )
 
     elif args.due_date is not None:
@@ -177,6 +178,7 @@ def handle_args(args: argparse.Namespace):
         while next_id in tasks.keys():
             next_id += 1
         tasks[next_id] = Task(args.task, False, None)
+        write_tasks(tasks)
 
 
 def main() -> None:
